@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' wss://api.yourdomain.com https://api.yourdomain.com https://auth.yourdomain.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+    <!-- Discourage screenshots / screen recording on mobile browsers -->
+    <meta name="x-apple-disable-message-reformatting" />
+    <title>Phone Control</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
