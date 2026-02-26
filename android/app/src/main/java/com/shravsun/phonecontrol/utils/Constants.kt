@@ -1,4 +1,4 @@
-package com.shravsun.phonecontrol
+package com.shravsun.phonecontrol.utils
 
 object Constants {
     // WebSocket
@@ -63,6 +63,10 @@ object Constants {
     const val WAKE_LOCK_TAG = "PhoneControl::RemoteControlWakeLock"
     const val WAKE_LOCK_TIMEOUT_MS = 12 * 60 * 60 * 1000L  // 12 hours
 
-    // Shizuku
-    const val SHIZUKU_REQUEST_CODE = 200
+    // Injection mode flags
+    // Set USE_DEVICE_OWNER = true to attempt Device Owner injection first (requires
+    //   adb shell dpm set-device-owner com.shravsun.phonecontrol/.DeviceAdminReceiver)
+    // Falls back to AccessibilityService automatically if device owner is not active.
+    const val USE_DEVICE_OWNER = true
+    const val LOG_INJECTION_MODE = true
 }

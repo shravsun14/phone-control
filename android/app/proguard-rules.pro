@@ -27,9 +27,6 @@
 -keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
 -keepclassmembernames class kotlinx.** { volatile <fields>; }
 
-# Shizuku
--keep class rikka.shizuku.** { *; }
-
 # Keep serializable classes
 -keepclassmembers class * implements java.io.Serializable {
     static final long serialVersionUID;

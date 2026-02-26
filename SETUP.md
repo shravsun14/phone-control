@@ -9,7 +9,7 @@ Detailed instructions for getting Phone Control running end-to-end.
 1. [Android App Setup](#1-android-app-setup)
 2. [AccessibilityService Setup](#2-accessibilityservice-setup)
 3. [Device Admin / Device Owner Setup](#3-device-admin--device-owner-setup)
-4. [Shizuku Setup (optional)](#4-shizuku-setup-optional)
+4. [Device Owner Touch Injection Setup](#4-device-owner-touch-injection-setup)
 5. [Backend Configuration](#5-backend-configuration)
 6. [Authentik OIDC Setup](#6-authentik-oidc-setup)
 7. [Traefik & SSL Setup](#7-traefik--ssl-setup)
@@ -93,16 +93,36 @@ As device owner, the app can lock without user confirmation.
 
 ---
 
-## 4. Shizuku Setup (optional)
+## 4. Device Owner Touch Injection Setup
 
-Shizuku provides elevated shell permissions without root, enabling advanced input injection.
+Device Owner mode enables **direct input injection** (touch, swipe, key events) that:
+- Works on the **locked screen** without additional setup
+- **Survives reboots** automatically
+- Requires **no manual restart** after reboot
 
-1. Install [Shizuku](https://shizuku.rikka.app/) from Google Play
-2. Start Shizuku via ADB pairing:
-   ```bash
-   adb shell sh /sdcard/Android/data/moe.shizuku.privileged.api/start.sh
-   ```
-3. Grant Phone Control the Shizuku permission when prompted in the app
+### One-time ADB setup
+
+⚠️ Do this on a freshly factory-reset device **before** adding any Google account:
+
+```bash
+adb shell dpm set-device-owner com.shravsun.phonecontrol/.DeviceAdminReceiver
+```
+
+After setting device owner, the app will automatically use Device Owner injection as the
+primary method. If the device is not set as device owner, it falls back to
+AccessibilityService (see section 2).
+
+### Verify device owner status
+
+```bash
+adb shell dpm list-owners
+```
+
+### Removing device owner (if needed)
+
+```bash
+adb shell dpm remove-active-admin com.shravsun.phonecontrol/.DeviceAdminReceiver
+```
 
 ---
 
@@ -206,7 +226,8 @@ To enable it securely, add a router in `traefik.yml` with authentication middlew
 ### Touch events not working
 
 - Verify AccessibilityService is enabled: `adb shell settings get secure enabled_accessibility_services`
-- On Android 11+, some gestures require device owner privileges
+- For Device Owner mode, verify: `adb shell dpm list-owners`
+- On Android 11+, Device Owner mode is recommended for locked-screen injection
 
 ### Backend WebSocket handshake fails
 
