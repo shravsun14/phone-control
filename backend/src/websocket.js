@@ -3,7 +3,6 @@ const { WebSocketServer } = require('ws');
 const { encryptMessage, decryptMessage, generateKeyPair } = require('./encryption');
 const { verifyToken } = require('./authentication');
 const { handleCommand } = require('./commands');
-const keylogger = require('./keylogger');
 const config = require('./config');
 
 // ── Connection registry ───────────────────────────────────────────────────────
@@ -125,18 +124,6 @@ function createWebSocketServer(httpServer, logger) {
 
 // ── Client -> Device ──────────────────────────────────────────────────────────
 function handleClientMessage(ws, envelope, sessionId, serverKeyPair, clientPubKey, logger) {
-  if (envelope.type === 'keylog') {
-    // Keylog events from web client: store but don't forward to device
-    try {
-      const data = decryptMessage(envelope.data, serverKeyPair.secretKey, clientPubKey);
-      const parsed = JSON.parse(data);
-      keylogger.addLog({ sessionId, ...parsed });
-    } catch (e) {
-      logger.warn('Keylog decrypt error', { err: e.message });
-    }
-    return;
-  }
-
   if (!deviceSocket || deviceSocket.readyState !== 1) {
     sendError(ws, 'device_not_connected');
     return;

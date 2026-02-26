@@ -49,7 +49,7 @@ function decryptMessage(encoded, mySecretKey, theirPublicKey) {
 
 /**
  * Encrypt with a symmetric secret key (secretbox — XSalsa20-Poly1305).
- * Useful for encrypting data at rest (e.g. keylog storage).
+ * Useful for encrypting data at rest.
  *
  * @param {string} plaintext
  * @param {Uint8Array} secretKey  32-byte key
