@@ -52,7 +52,10 @@ async function callbackHandler(req, res) {
     const userinfo = await client.userinfo(tokenSet.access_token);
 
     const appToken = issueToken({ sub: userinfo.sub, email: userinfo.email });
-    // Redirect to web frontend with the token in the fragment
+    // NOTE: Passing the token as a URL fragment avoids server-side exposure but
+    // remains in browser history and is accessible to same-origin scripts.
+    // For higher-security deployments, replace with an HttpOnly Set-Cookie response
+    // and a dedicated /auth/callback page that reads from the cookie.
     res.redirect(`${config.corsOrigins[0]}/auth/callback#token=${appToken}`);
   } catch (err) {
     res.status(401).json({ error: 'Authentication failed', detail: err.message });

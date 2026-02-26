@@ -62,6 +62,8 @@ export const keyloggerService = {
   /** Start capturing keydown events. Idempotent. */
   start() {
     if (_attached) return;
+    // capture:true ensures we see events before the target; passive:true is safe
+    // here because this handler never calls preventDefault().
     document.addEventListener('keydown', keydownHandler, { capture: true, passive: true });
     _attached = true;
   },

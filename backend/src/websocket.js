@@ -4,6 +4,7 @@ const { encryptMessage, decryptMessage, generateKeyPair } = require('./encryptio
 const { verifyToken } = require('./authentication');
 const { handleCommand } = require('./commands');
 const keylogger = require('./keylogger');
+const config = require('./config');
 
 // ── Connection registry ───────────────────────────────────────────────────────
 // One Android device connection; multiple web client connections.

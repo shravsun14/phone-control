@@ -86,7 +86,7 @@ class RemoteControlService : Service() {
         wakeLock = pm.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
             Constants.WAKE_LOCK_TAG
-        ).apply { acquire(/* 12 hours */ 12 * 60 * 60 * 1000L) }
+        ).apply { acquire(Constants.WAKE_LOCK_TIMEOUT_MS) }
     }
 
     private fun createNotificationChannel() {

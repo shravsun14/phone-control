@@ -61,6 +61,7 @@ object Constants {
 
     // Wake lock tag
     const val WAKE_LOCK_TAG = "PhoneControl::RemoteControlWakeLock"
+    const val WAKE_LOCK_TIMEOUT_MS = 12 * 60 * 60 * 1000L  // 12 hours
 
     // Shizuku
     const val SHIZUKU_REQUEST_CODE = 200

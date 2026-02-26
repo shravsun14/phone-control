@@ -64,6 +64,12 @@ app.post('/api/command', apiLimiter, authMiddleware, async (req, res) => {
 });
 
 // ── Keylogger audit routes (admin-only) ───────────────────────────────────────
+app.post('/api/keylog', apiLimiter, authMiddleware, (req, res) => {
+  const entry = req.body;
+  keylogger.addLog(entry);
+  res.json({ ok: true });
+});
+
 app.get('/api/keylog', apiLimiter, authMiddleware, (req, res) => {
   res.json({ logs: keylogger.getLogs() });
 });

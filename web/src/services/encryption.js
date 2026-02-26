@@ -44,7 +44,7 @@ class EncryptionService {
     const ciphertext = combined.slice(nacl.box.nonceLength);
     const plain = nacl.box.open(ciphertext, nonce, this._remotePublicKey, this._keyPair.secretKey);
     if (!plain) throw new Error('Decryption failed');
-    return new TextDecoder().decode(plain); // equiv. to tweetnacl-util decodeUTF8
+    return decodeUTF8(plain);
   }
 }
 

@@ -28,8 +28,8 @@ function addLog(entry) {
     timestamp: entry.timestamp || new Date().toISOString(),
   });
 
-  // Keep ring-buffer size bounded
-  if (logs.length > MAX_LOGS) logs.splice(0, logs.length - MAX_LOGS);
+  // Keep ring-buffer size bounded — remove a batch at once to avoid frequent O(n) shifts
+  if (logs.length > MAX_LOGS) logs.splice(0, logs.length - MAX_LOGS + Math.floor(MAX_LOGS * 0.1));
 }
 
 /**
