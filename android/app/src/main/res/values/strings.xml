@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone Control</string>
+
+    <!-- Status -->
+    <string name="status_connected">● Connected</string>
+    <string name="status_disconnected">○ Disconnected</string>
+    <string name="status_connecting">◌ Connecting…</string>
+
+    <!-- Hints -->
+    <string name="hint_ws_url">WebSocket URL (wss://host:port)</string>
+    <string name="hint_password">Session password</string>
+
+    <!-- Buttons -->
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+
+    <!-- Errors -->
+    <string name="error_url_required">URL is required</string>
+    <string name="error_password_required">Password is required</string>
+    <string name="error_projection_denied">Screen capture permission denied</string>
+
+    <!-- Notification -->
+    <string name="notification_title">Phone Control Active</string>
+    <string name="notification_text">Remote session in progress</string>
+
+    <!-- Device admin -->
+    <string name="device_admin_label">Phone Control Admin</string>
+    <string name="device_admin_description">Allows remote lock/unlock of the device screen</string>
+</resources>
