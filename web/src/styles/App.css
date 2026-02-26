@@ -170,24 +170,6 @@ body {
 .status-warn { color: var(--color-warn); }
 .status-err  { color: var(--color-danger); }
 
-/* ── Keylogger monitor ──────────────────────────────────────────────────────── */
-.keylogger-monitor {
-  background: var(--color-surface-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-sm);
-  margin-top: var(--space-sm);
-}
-.km-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm); }
-.km-header h4 { font-size: var(--font-size-sm); text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
-.km-actions { display: flex; gap: var(--space-xs); }
-.km-error { color: var(--color-danger); font-size: var(--font-size-sm); }
-.km-empty { color: var(--color-text-muted); font-size: var(--font-size-sm); }
-.km-table-wrapper { overflow-x: auto; max-height: 200px; overflow-y: auto; }
-.km-table { width: 100%; border-collapse: collapse; font-size: var(--font-size-sm); }
-.km-table th, .km-table td { padding: 4px var(--space-sm); border-bottom: 1px solid var(--color-border); text-align: left; }
-.km-table th { color: var(--color-text-muted); font-weight: 600; }
-
 /* ── Responsive ──────────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .app-main { flex-direction: column; }

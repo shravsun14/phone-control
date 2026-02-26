@@ -10,7 +10,6 @@ const config = require('./config');
 const { createWebSocketServer } = require('./websocket');
 const { authMiddleware, loginHandler, callbackHandler } = require('./authentication');
 const { handleCommand } = require('./commands');
-const keylogger = require('./keylogger');
 
 // ── Logger ────────────────────────────────────────────────────────────────────
 const logger = createLogger({
@@ -61,22 +60,6 @@ app.post('/api/command', apiLimiter, authMiddleware, async (req, res) => {
     logger.error('Command error', { err: err.message });
     res.status(500).json({ ok: false, error: err.message });
   }
-});
-
-// ── Keylogger audit routes (admin-only) ───────────────────────────────────────
-app.post('/api/keylog', apiLimiter, authMiddleware, (req, res) => {
-  const entry = req.body;
-  keylogger.addLog(entry);
-  res.json({ ok: true });
-});
-
-app.get('/api/keylog', apiLimiter, authMiddleware, (req, res) => {
-  res.json({ logs: keylogger.getLogs() });
-});
-
-app.delete('/api/keylog', apiLimiter, authMiddleware, (_req, res) => {
-  keylogger.clearLogs();
-  res.json({ ok: true });
 });
 
 // ── HTTP server ───────────────────────────────────────────────────────────────

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import RemoteDisplay from './components/RemoteDisplay.jsx';
 import CommandPanel from './components/CommandPanel.jsx';
 import ConnectionStatus from './components/ConnectionStatus.jsx';
-import KeyloggerMonitor from './components/KeyloggerMonitor.jsx';
 import { authService } from './services/auth.js';
 import { wsService } from './services/websocket.js';
 
@@ -11,7 +10,6 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [wsState, setWsState] = useState('disconnected'); // 'disconnected'|'connecting'|'connected'
   const [deviceConnected, setDeviceConnected] = useState(false);
-  const [showKeylogger, setShowKeylogger] = useState(false);
 
   // ── Auth on mount ────────────────────────────────────────────────────────
   useEffect(() => {
@@ -86,13 +84,6 @@ export default function App() {
         <span className="app-title">Phone Control</span>
         <ConnectionStatus wsState={wsState} deviceConnected={deviceConnected} />
         <div className="header-actions">
-          <button
-            className="btn btn-ghost"
-            onClick={() => setShowKeylogger(v => !v)}
-            title="Toggle keylogger monitor"
-          >
-            Audit
-          </button>
           <button className="btn btn-ghost" onClick={handleLogout}>
             Sign out
           </button>
@@ -105,7 +96,6 @@ export default function App() {
         </div>
         <div className="control-pane">
           <CommandPanel wsService={wsService} deviceConnected={deviceConnected} />
-          {showKeylogger && <KeyloggerMonitor />}
         </div>
       </main>
     </div>
