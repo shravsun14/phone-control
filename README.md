@@ -1,4 +1,4 @@
-# phone-control
+# Phone Control
 
 Remote phone control system — view and interact with an Android device in real time from a web browser.
 
